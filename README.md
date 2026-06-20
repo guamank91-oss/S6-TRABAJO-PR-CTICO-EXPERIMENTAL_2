@@ -1,70 +1,148 @@
-# Getting Started with Create React App
+# 📋 Formulario React — Unidad 2: Frameworks
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> **Trabajo Práctico Experimental · Sesión 6**  
+> Migración de formulario a React con Bootstrap y validaciones dinámicas.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Demo rápida
 
-### `npm start`
+```
+npm install && npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 📌 Descripción del proyecto
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Formulario de registro de usuario desarrollado con **React 19** y **Bootstrap 5**, que implementa:
 
-### `npm run build`
+- ✅ Validación en tiempo real con `useState`
+- 🎨 Estilos responsivos con Bootstrap 5
+- 🔐 Barra de fortaleza de contraseña
+- 👁️ Toggle mostrar/ocultar contraseña
+- 📱 Diseño mobile-first y responsivo
+- ♿ Atributos de accesibilidad (aria-*)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🛠️ Tecnologías utilizadas
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Tecnología        | Versión  | Rol                          |
+|-------------------|----------|------------------------------|
+| React             | 19.x     | UI y manejo de estado        |
+| Bootstrap         | 5.x      | Framework CSS                |
+| Bootstrap Icons   | 1.x      | Iconos SVG                   |
+| Create React App  | 5.x      | Scaffolding del proyecto     |
+| JavaScript ES6+   | —        | Logica de validaciones       |
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📁 Estructura del proyecto
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+formulario-react/
+├── public/
+│   └── index.html           # HTML base (punto de entrada)
+├── src/
+│   ├── index.js             # Punto de entrada React + importacion Bootstrap
+│   ├── index.css            # Estilos globales complementarios
+│   ├── App.js               # Componente raiz con layout principal
+│   ├── App.css              # Estilos del componente App
+│   ├── components/
+│   │   ├── FormularioRegistro.js  # Formulario principal con useState
+│   │   ├── InputField.js          # Input reutilizable con feedback visual
+│   │   └── PasswordInput.js       # Contrasena con toggle y barra de fortaleza
+│   └── utils/
+│       └── validators.js          # Funciones puras de validacion
+├── package.json
+└── README.md
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Instalacion y ejecucion
 
-## Learn More
+### Prerrequisitos
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- [Node.js](https://nodejs.org/) v16 o superior
+- npm v8 o superior
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Pasos
 
-### Code Splitting
+```bash
+# 1. Clona el repositorio
+git clone https://github.com/TU_USUARIO/formulario-react.git
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+# 2. Entra al directorio del proyecto
+cd formulario-react
 
-### Analyzing the Bundle Size
+# 3. Instala las dependencias
+npm install
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+# 4. Inicia el servidor de desarrollo
+npm start
+```
 
-### Making a Progressive Web App
+La aplicacion se abrira automaticamente en [http://localhost:3000](http://localhost:3000).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## Reglas de validacion
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+| Campo       | Regla                                           |
+|-------------|--------------------------------------------------|
+| **Nombre**  | Minimo 3 caracteres. Solo letras y espacios.    |
+| **Correo**  | Formato valido: usuario@dominio.com             |
+| **Contrasena** | Minimo 8 caracteres. 1 mayuscula. 1 numero.  |
 
-### Deployment
+Las validaciones se ejecutan:
+1. **Al salir del campo** (`onBlur`) — primera vez
+2. **Mientras el usuario escribe** (`onChange`) — si ya toco el campo
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
+## Sesiones de desarrollo
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Sesion 1 — Introduccion a React
+- Proyecto creado con `npx create-react-app formulario-react`
+- Componentes: `App.js`, `FormularioRegistro.js`, `InputField.js`, `PasswordInput.js`
+
+### Sesion 2 — Estilos con Bootstrap
+- Bootstrap instalado: `npm install bootstrap bootstrap-icons`
+- Importado en `index.js`: `import 'bootstrap/dist/css/bootstrap.min.css'`
+- Clases aplicadas: `container`, `row`, `col`, `card`, `form-control`, `btn`, `input-group`
+- Diseno responsivo con grid de Bootstrap (`col-12 col-md-8 col-lg-5`)
+
+### Sesion 3 — Validaciones dinamicas
+- `useState` para controlar `value`, `error` y `touched` de cada campo
+- Validaciones en `utils/validators.js` como funciones puras
+- Mensajes de error dinamicos bajo cada campo (`is-valid` / `is-invalid`)
+- Barra de fortaleza de contrasena con 5 niveles
+
+---
+
+## Caracteristicas visuales
+
+- Encabezado con gradiente azul-violeta
+- Card con sombra y animacion de entrada
+- Iconos en cada campo (Bootstrap Icons)
+- Feedback inmediato: borde verde o rojo segun validez
+- Spinner durante el envio simulado
+- Pantalla de exito al completar el registro
+
+---
+
+## Autor
+
+**[Elias Daniel Ramos Guaman , Isaac Guillermo Chico Avendaño, kevin alejandro alfonso guaman ]**  
+Estudiante - Materia: Frameworks de Desarrollo  
+Fecha: Junio 2026
+
+---
+
+## Licencia
+
+Este proyecto es de uso academico. Prohibida su distribucion o copia sin autorizacion.

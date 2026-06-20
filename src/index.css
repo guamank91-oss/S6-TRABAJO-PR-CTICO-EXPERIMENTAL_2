@@ -1,13 +1,131 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+
+  --color-primary: #0d6efd;
+  --color-primary-light: #6ea8fe;
+  --color-accent: #6610f2;
+  --color-bg: #f1f3f9;
+  --transition-speed: 0.25s;
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: #212529;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+
+.card {
+  border-radius: 1rem !important;
+  transition: box-shadow var(--transition-speed) ease;
+}
+
+.card:hover {
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.15) !important;
+}
+
+
+.form-control {
+  transition:
+    border-color var(--transition-speed) ease,
+    box-shadow var(--transition-speed) ease;
+}
+
+.form-control:focus {
+  border-color: var(--color-primary-light);
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+
+.input-group .form-control.border-start-0:focus {
+  border-left-color: transparent;
+}
+
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  transition:
+    opacity var(--transition-speed) ease,
+    transform var(--transition-speed) ease,
+    box-shadow var(--transition-speed) ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 0.5rem 1.5rem rgba(13, 110, 253, 0.35);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  background: linear-gradient(135deg, #6ea8fe, #a370f7);
+  cursor: not-allowed;
+}
+
+
+.progress {
+  border-radius: 1rem;
+  background-color: #e9ecef;
+}
+
+.progress-bar {
+  border-radius: 1rem;
+}
+
+
+.valid-feedback,
+.invalid-feedback {
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
+}
+
+
+.list-unstyled li {
+  font-size: 0.78rem;
+  transition: color var(--transition-speed) ease;
+}
+
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.col-12 > .card {
+  animation: slideUp 0.45s ease both;
+}
+
+
+@media (max-width: 576px) {
+  .card-body {
+    padding: 1.5rem !important;
+  }
+
+  .card-header {
+    padding: 1.5rem !important;
+  }
 }
